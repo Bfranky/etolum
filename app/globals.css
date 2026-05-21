@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -25,7 +24,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ─── Noise overlay ─── */
 body::before {
   content: '';
   position: fixed;
@@ -37,27 +35,22 @@ body::before {
   opacity: 0.35;
 }
 
-/* ─── Typography ─── */
 .display { font-family: 'Playfair Display', serif; }
 .serif { font-family: 'Cormorant Garamond', serif; }
 
-/* ─── Gold line divider ─── */
 .gold-line {
   width: 48px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-/* ─── Glow ─── */
 .gold-glow { text-shadow: 0 0 40px rgba(201,168,76,0.35); }
 
-/* ─── Fade in ─── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .fade-up { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
 
-/* ─── Scroll reveal ─── */
 .reveal {
   opacity: 0;
   transform: translateY(32px);
@@ -65,14 +58,12 @@ body::before {
 }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ─── Marquee ─── */
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
 .marquee-track { animation: marquee 22s linear infinite; }
 
-/* ─── Card shimmer border ─── */
 .card-gold {
   background: var(--card);
   border: 1px solid var(--border);
@@ -83,7 +74,6 @@ body::before {
   box-shadow: 0 0 30px rgba(201,168,76,0.07);
 }
 
-/* ─── Flame flicker ─── */
 @keyframes flicker {
   0%,100%  { opacity: 1;   transform: scale(1) rotate(-1deg); }
   25%      { opacity: 0.85; transform: scale(1.05) rotate(1.5deg); }
@@ -92,7 +82,6 @@ body::before {
 }
 .flicker { animation: flicker 2.8s ease-in-out infinite; }
 
-/* ─── Pulse ring ─── */
 @keyframes pulseRing {
   0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
   70%  { transform: scale(1);    box-shadow: 0 0 0 12px rgba(201,168,76,0); }
@@ -100,11 +89,9 @@ body::before {
 }
 .pulse-ring { animation: pulseRing 2.5s infinite; }
 
-/* ─── Scrollbar ─── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--black); }
 ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
 
-/* ─── Mobile sticky ─── */
 .mobile-bar { display: none; }
 @media (max-width: 768px) { .mobile-bar { display: flex; } }
