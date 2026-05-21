@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #8A6E2F;
+  --black: #080808;
+  --deep: #0E0C09;
+  --charcoal: #1A1714;
+  --card: #141210;
+  --border: rgba(201,168,76,0.18);
+  --text: #E8E0D0;
+  --muted: #7A7060;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── Noise overlay ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ─── Typography ─── */
+.display { font-family: 'Playfair Display', serif; }
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+/* ─── Gold line divider ─── */
+.gold-line {
+  width: 48px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ─── Glow ─── */
+.gold-glow { text-shadow: 0 0 40px rgba(201,168,76,0.35); }
+
+/* ─── Fade in ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* ─── Scroll reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ─── Marquee ─── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 22s linear infinite; }
+
+/* ─── Card shimmer border ─── */
+.card-gold {
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card-gold:hover {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 0 30px rgba(201,168,76,0.07);
+}
+
+/* ─── Flame flicker ─── */
+@keyframes flicker {
+  0%,100%  { opacity: 1;   transform: scale(1) rotate(-1deg); }
+  25%      { opacity: 0.85; transform: scale(1.05) rotate(1.5deg); }
+  50%      { opacity: 0.95; transform: scale(0.97) rotate(-0.5deg); }
+  75%      { opacity: 0.9;  transform: scale(1.03) rotate(2deg); }
+}
+.flicker { animation: flicker 2.8s ease-in-out infinite; }
+
+/* ─── Pulse ring ─── */
+@keyframes pulseRing {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+}
+.pulse-ring { animation: pulseRing 2.5s infinite; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ─── Mobile sticky ─── */
+.mobile-bar { display: none; }
+@media (max-width: 768px) { .mobile-bar { display: flex; } }
